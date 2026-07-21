@@ -1,22 +1,59 @@
-# Hotel Payment Tracker - Lab 2
+# Hotel Payment Tracker - Lab 3
 
 ## Overview
-Hotel Payment Tracker is a simple web application developed as part of Lab 2. It demonstrates the use of HTML5, CSS, JavaScript, Flexbox, Grid Layout, Modal, and the HTML5 Local Storage API.
+
+Hotel Payment Tracker is a Hotel Staff Management Dashboard developed as part of the Web Application Development Lab. This lab extends the previous project by introducing a Customer Registration module with form validation, Local Storage, and responsive design.
+
+---
 
 ## Features
+
 - Home Dashboard
+- Customer Registration
 - Payment Management
 - Revenue Reports
 - Analytics Dashboard
 - About Page
 - Responsive Navigation Bar
-- Hero Section
-- Flexbox Layout
-- CSS Grid Layout
-- Modal for Adding Payments
-- Local Storage API for storing payment records
+- Form Validation
+- Auto-generated Customer ID
+- Auto-generated Temporary PIN
+- Show/Hide PIN
+- Local Storage API
+- Responsive Design
+
+---
+
+## Registration Module
+
+The Registration page allows hotel staff to register new customers.
+
+### Form Controls Used
+
+- Textbox
+- Email Input
+- Password (Temporary PIN)
+- Date Picker
+- File Upload
+- Radio Buttons
+- Dropdown Menu
+- Textarea
+- Button
+
+### Functionalities
+
+- Customer Registration
+- Field Validation
+- Auto-generated Customer ID
+- Auto-generated Temporary PIN
+- Temporary PIN Visibility Toggle
+- Store Customer Data using Local Storage
+- Display Registered Customers
+
+---
 
 ## Technologies Used
+
 - HTML5
 - CSS3
 - Tailwind CSS (CDN)
@@ -24,11 +61,19 @@ Hotel Payment Tracker is a simple web application developed as part of Lab 2. It
 - Font Awesome
 - Google Fonts
 
+---
+
+## HTML5 APIs Used
+
+- Local Storage API
+
+---
+
 ## Project Structure
 
 ```text
-LAB 2/
-│
+Hotel-Payment-Tracker-Lab3/
+
 ├── css/
 │   └── style.css
 │
@@ -36,22 +81,28 @@ LAB 2/
 │   └── hotel.jpg
 │
 ├── js/
-│   └── payments.js
+│   ├── payments.js
+│   └── registration.js
 │
 ├── index.html
+├── registration.html
 ├── payments.html
 ├── reports.html
 ├── analytics.html
-└── about.html
+├── about.html
+└── README.md
 ```
 
-## HTML5 APIs Used
-- Local Storage API
-
-## Author
-Barun Mazumder
+---
 
 ## Academic Information
-Course: Web Application Development Lab
 
-Lab: Lab 2 – Hotel Payment Tracker
+**Course:** Web Application Development Lab
+
+**Lab:** Lab 3 – Customer Registration
+
+---
+
+## Author
+
+**Barun Mazumder**
