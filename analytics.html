@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics | Hotel Payment Tracker</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="bg-[#14110F] text-[#F5E6C8]">
+
+    <!-- NAVBAR -->
+
+    <nav class="fixed top-0 left-0 w-full bg-[#1B1714]/95 backdrop-blur-md border-b border-[#403327] z-50">
+
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-8 py-5">
+
+            <a href="index.html" class="text-2xl font-bold text-[#C8A96A]">
+
+                HotelPay
+
+            </a>
+
+            <ul class="flex gap-10">
+
+                <li><a href="index.html">Home</a></li>
+                
+                 <li><a href="registration.html" >Registration</a></li>
+
+                <li><a href="payments.html">Payments</a></li>
+
+                <li><a href="reports.html">Reports</a></li>
+
+                <li><a href="analytics.html" class="text-[#C8A96A]">Analytics</a></li>
+
+                <li><a href="about.html">About</a></li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+    <section class="max-w-7xl mx-auto pt-32 pb-20 px-8">
+
+        <div class="mb-12">
+
+            <h1 class="text-4xl font-bold">
+
+                Analytics Dashboard
+
+            </h1>
+
+            <p class="text-gray-400 mt-2">
+
+                Performance overview of hotel operations
+
+            </p>
+
+        </div>
+
+        <!-- KPI CARDS -->
+
+        <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-8 mb-12">
+
+            <div class="bg-[#221D19] border border-[#403327] rounded-2xl p-6">
+
+                <i class="fa-solid fa-hotel text-4xl text-[#C8A96A]"></i>
+
+                <p class="mt-5 text-gray-400">Rooms Occupied</p>
+
+                <h2 class="text-4xl font-bold mt-2">92%</h2>
+
+            </div>
+
+            <div class="bg-[#221D19] border border-[#403327] rounded-2xl p-6">
+
+                <i class="fa-solid fa-calendar-check text-4xl text-blue-400"></i>
+
+                <p class="mt-5 text-gray-400">Bookings</p>
+
+                <h2 class="text-4xl font-bold mt-2">486</h2>
+
+            </div>
+
+            <div class="bg-[#221D19] border border-[#403327] rounded-2xl p-6">
+
+                <i class="fa-solid fa-indian-rupee-sign text-4xl text-green-400"></i>
+
+                <p class="mt-5 text-gray-400">Revenue</p>
+
+                <h2 class="text-4xl font-bold mt-2">₹15.2L</h2>
+
+            </div>
+
+            <div class="bg-[#221D19] border border-[#403327] rounded-2xl p-6">
+
+                <i class="fa-solid fa-star text-4xl text-yellow-400"></i>
+
+                <p class="mt-5 text-gray-400">Guest Rating</p>
+
+                <h2 class="text-4xl font-bold mt-2">4.8</h2>
+
+            </div>
+
+        </div>
+
+        <!-- ANALYTICS GRID -->
+
+        <div class="grid lg:grid-cols-2 gap-10">
+
+            <!-- REVENUE GRAPH -->
+
+            <div class="bg-[#221D19] border border-[#403327] rounded-2xl p-8">
+
+                <h2 class="text-2xl font-semibold mb-8">
+
+                    Monthly Revenue
+
+                </h2>
+
+                <div class="flex items-end justify-between h-64">
+
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="bg-[#C8A96A] w-10 h-28 rounded"></div>
+                        <span>Jan</span>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="bg-[#C8A96A] w-10 h-36 rounded"></div>
+                        <span>Feb</span>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="bg-[#C8A96A] w-10 h-48 rounded"></div>
+                        <span>Mar</span>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="bg-[#C8A96A] w-10 h-40 rounded"></div>
+                        <span>Apr</span>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="bg-[#C8A96A] w-10 h-56 rounded"></div>
+                        <span>May</span>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="bg-[#C8A96A] w-10 h-60 rounded"></div>
+                        <span>Jun</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- OCCUPANCY -->
+
+            <div class="bg-[#221D19] border border-[#403327] rounded-2xl p-8">
+
+                <h2 class="text-2xl font-semibold mb-8">
+
+                    Room Occupancy
+
+                </h2>
+
+                <div class="space-y-6">
+
+                    <div>
+
+                        <div class="flex justify-between mb-2">
+                            <span>Occupied</span>
+                            <span>92%</span>
+                        </div>
+
+                        <div class="w-full bg-[#2D2622] rounded-full h-4">
+
+                            <div class="bg-green-500 h-4 rounded-full w-[92%]"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <div class="flex justify-between mb-2">
+                            <span>Available</span>
+                            <span>8%</span>
+                        </div>
+
+                        <div class="w-full bg-[#2D2622] rounded-full h-4">
+
+                            <div class="bg-blue-500 h-4 rounded-full w-[8%]"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RECENT ACTIVITY -->
+
+        <div class="mt-12 bg-[#221D19] border border-[#403327] rounded-2xl p-8">
+
+            <h2 class="text-2xl font-semibold mb-8">
+
+                Recent Activity
+
+            </h2>
+
+            <div class="space-y-5">
+
+                <div class="flex justify-between border-b border-[#403327] pb-4">
+
+                    <span>Room 204 payment received</span>
+
+                    <span class="text-green-400">₹5,400</span>
+
+                </div>
+
+                <div class="flex justify-between border-b border-[#403327] pb-4">
+
+                    <span>Room 118 booking confirmed</span>
+
+                    <span class="text-blue-400">Booked</span>
+
+                </div>
+
+                <div class="flex justify-between border-b border-[#403327] pb-4">
+
+                    <span>Room 405 payment pending</span>
+
+                    <span class="text-yellow-400">Pending</span>
+
+                </div>
+
+                <div class="flex justify-between">
+
+                    <span>Room 302 checked out</span>
+
+                    <span class="text-[#C8A96A]">Completed</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>
