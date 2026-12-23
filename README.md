@@ -1,108 +1,13 @@
-# Hotel Payment Tracker - Lab 3
+# Hotel payment tracker
 
-## Overview
+Practice guest registration and record payments in a searchable ledger.
 
-Hotel Payment Tracker is a Hotel Staff Management Dashboard developed as part of the Web Application Development Lab. This lab extends the previous project by introducing a Customer Registration module with form validation, Local Storage, and responsive design.
+## Start locally
 
----
+Run `python -m http.server 8000 --bind 127.0.0.1` in this directory. Open http://127.0.0.1:8000/payments.html in your browser. The styling uses CDN resources, so use an internet connection.
 
-## Features
+Use fictional data only. Records last for the browser tab session. Earlier local storage records are left untouched. Use a single tab as you navigate the pages.
 
-- Home Dashboard
-- Customer Registration
-- Payment Management
-- Revenue Reports
-- Analytics Dashboard
-- About Page
-- Responsive Navigation Bar
-- Form Validation
-- Auto-generated Customer ID
-- Auto-generated Temporary PIN
-- Show/Hide PIN
-- Local Storage API
-- Responsive Design
+## Check the ledger
 
----
-
-## Registration Module
-
-The Registration page allows hotel staff to register new customers.
-
-### Form Controls Used
-
-- Textbox
-- Email Input
-- Password (Temporary PIN)
-- Date Picker
-- File Upload
-- Radio Buttons
-- Dropdown Menu
-- Textarea
-- Button
-
-### Functionalities
-
-- Customer Registration
-- Field Validation
-- Auto-generated Customer ID
-- Auto-generated Temporary PIN
-- Temporary PIN Visibility Toggle
-- Store Customer Data using Local Storage
-- Display Registered Customers
-
----
-
-## Technologies Used
-
-- HTML5
-- CSS3
-- Tailwind CSS (CDN)
-- JavaScript (ES6)
-- Font Awesome
-- Google Fonts
-
----
-
-## HTML5 APIs Used
-
-- Local Storage API
-
----
-
-## Project Structure
-
-```text
-Hotel-Payment-Tracker-Lab3/
-
-├── css/
-│   └── style.css
-│
-├── image/
-│   └── hotel.jpg
-│
-├── js/
-│   ├── payments.js
-│   └── registration.js
-│
-├── index.html
-├── registration.html
-├── payments.html
-├── reports.html
-├── analytics.html
-├── about.html
-└── README.md
-```
-
----
-
-## Academic Information
-
-**Course:** Web Application Development Lab
-
-**Lab:** Lab 3 – Customer Registration
-
----
-
-## Author
-
-**Barun Mazumder**
+Add one paid and one pending payment for different guests. Search for either name and verify that the summary follows the matching rows. **Download totals** saves a CSV with counts and rupee totals by status. It excludes guest names and room numbers.

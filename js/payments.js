@@ -1,3 +1,8 @@
+function escapePayment(value) {
+    const span = document.createElement("span");
+    span.textContent = String(value ?? "");
+    return span.innerHTML;
+}
 // =============================
 // Hotel Payment Tracker
 // Lab 2 - Local Storage API
@@ -20,7 +25,7 @@ const saveBtn = document.getElementById("saveDraft");
 const paymentTable = document.getElementById("paymentTable");
 
 // Store all payments
-let payments = JSON.parse(localStorage.getItem("payments")) || [];
+let payments = JSON.parse(sessionStorage.getItem("payments")) || [];
 
 // =============================
 // Open Modal
@@ -45,11 +50,22 @@ cancelBtn.addEventListener("click", hideModal);
 // Display Payments
 // =============================
 
+const lookupField = document.querySelector('input[placeholder="Search Customer..."]');
+lookupField.addEventListener("input", displayPayments);
 function displayPayments() {
+    const term = lookupField.value.trim().toLowerCase();
+    const visible = payments.filter(p => String(p.customer).toLowerCase().includes(term));
+    const paid = payments.filter(p => p.status === "Paid");
+    const stats = document.querySelectorAll(".dashboard-card p");
+    if (stats.length >= 3) {
+        stats[0].textContent = "₹" + paid.reduce((sum,p) => sum + Number(p.amount), 0).toLocaleString("en-IN");
+        stats[1].textContent = paid.length;
+        stats[2].textContent = payments.length - paid.length;
+    }
 
     paymentTable.innerHTML = "";
 
-    if (payments.length === 0) {
+    if (visible.length === 0) {
 
         paymentTable.innerHTML = `
             <tr>
@@ -62,23 +78,23 @@ function displayPayments() {
         return;
     }
 
-    payments.forEach(payment => {
+    visible.forEach(payment => {
 
         paymentTable.innerHTML += `
             <tr class="border-t border-[#403327]">
 
-                <td class="p-5">${payment.customer}</td>
+                <td class="p-5">${escapePayment(payment.customer)}</td>
 
-                <td class="p-5">${payment.room}</td>
+                <td class="p-5">${escapePayment(payment.room)}</td>
 
-                <td class="p-5">₹${payment.amount}</td>
+                <td class="p-5">₹${escapePayment(payment.amount)}</td>
 
                 <td class="p-5">
                     <span class="${payment.status === "Paid"
                         ? "bg-green-600"
                         : "bg-yellow-600"} px-4 py-1 rounded-full">
 
-                        ${payment.status}
+                        ${escapePayment(payment.status)}
 
                     </span>
                 </td>
@@ -98,7 +114,7 @@ saveBtn.addEventListener("click", () => {
     if (
         customer.value === "" ||
         room.value === "" ||
-        amount.value === ""
+        !Number.isFinite(Number(amount.value)) || Number(amount.value) <= 0
     ) {
         alert("Please fill all fields.");
         return;
@@ -118,7 +134,7 @@ saveBtn.addEventListener("click", () => {
 
     payments.push(payment);
 
-    localStorage.setItem(
+    sessionStorage.setItem(
         "payments",
         JSON.stringify(payments)
     );
