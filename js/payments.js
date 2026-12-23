@@ -5,7 +5,7 @@ function escapePayment(value) {
 }
 // =============================
 // Hotel Payment Tracker
-// Lab 2 - Local Storage API
+// Lab 2 - Session Storage API
 // =============================
 
 // Modal Elements
@@ -54,15 +54,10 @@ const lookupField = document.querySelector('input[placeholder="Search Customer..
 lookupField.addEventListener("input", displayPayments);
 function displayPayments() {
     const term = lookupField.value.trim().toLowerCase();
-    const visible = payments.filter(p => String(p.customer).toLowerCase().includes(term));
-    const paid = payments.filter(p => p.status === "Paid");
-    const stats = document.querySelectorAll(".dashboard-card p");
-    if (stats.length >= 3) {
-        stats[0].textContent = "₹" + paid.reduce((sum,p) => sum + Number(p.amount), 0).toLocaleString("en-IN");
-        stats[1].textContent = paid.length;
-        stats[2].textContent = payments.length - paid.length;
-    }
-
+    const state = document.querySelector("#paymentState").value;
+    const visible = payments.filter(p => (state === "All" || p.status === state) &&
+        [p.customer, p.room].some(field => String(field).toLowerCase().includes(term)));
+    sortVisible(visible);
     paymentTable.innerHTML = "";
 
     if (visible.length === 0) {
@@ -167,3 +162,14 @@ window.addEventListener("click", (e) => {
 // =============================
 
 displayPayments();
+function sortVisible(list) {
+    const order = document.querySelector("#sortBy").value;
+    if (order === "guest") list.sort((a,b) => String(a.customer).localeCompare(String(b.customer)));
+    else if (order === "amount") list.sort((a,b) => Number(b.amount) - Number(a.amount));
+    else list.sort((a,b) => String(b.paymentDate || "").localeCompare(String(a.paymentDate || "")));
+}
+document.querySelector("#sortBy").addEventListener("change", () => displayPayments());
+document.querySelector("#paidOn")?.addEventListener("change", () => displayPayments());
+document.querySelector("#paymentState").addEventListener("change", event => {
+    displayPayments();
+});
