@@ -123,16 +123,19 @@ saveBtn.addEventListener("click", () => {
 
         amount: amount.value,
 
+        paymentDate: new Date().toLocaleDateString("sv-SE"),
         status: status.value
 
     };
 
-    payments.push(payment);
-
-    sessionStorage.setItem(
-        "payments",
-        JSON.stringify(payments)
-    );
+    const next = [...payments, payment];
+    try {
+        sessionStorage.setItem("payments", JSON.stringify(next));
+    } catch {
+        alert("Storage unavailable. Payment was not saved.");
+        return;
+    }
+    payments = next;
 
     displayPayments();
 
